@@ -1,4 +1,5 @@
 import groovy.json.JsonSlurper
+import java.util.Properties
 
 plugins {
     alias(libs.plugins.android.application)
@@ -21,6 +22,14 @@ val upstreamVersion: String = assetsDir.file("identity.json").asFile.let { file 
     }
 }
 
+// release signing: a properties file outside the repo (storeFile, storePassword, keyAlias,
+// keyPassword), named by -PvtKeystore=<path> or the VT_KEYSTORE environment variable.
+// Without one, release builds are signed with the debug key (fine for your own sideloading).
+val releaseKeystore = ((findProperty("vtKeystore") as String?) ?: System.getenv("VT_KEYSTORE"))
+    ?.let { file(it) }
+    ?.takeIf { it.isFile }
+    ?.let { f -> Properties().apply { f.inputStream().use { load(it) } } }
+
 android {
     namespace = "io.github.ellisjm69.vacuumtube"
     compileSdk = 37
@@ -36,13 +45,25 @@ android {
         buildConfigField("String", "PROJECT_URL", "\"https://github.com/ellisjm69/VacuumTube-AndroidTV\"")
     }
 
+    signingConfigs {
+        if (releaseKeystore != null) {
+            create("release") {
+                storeFile = file(releaseKeystore.getProperty("storeFile"))
+                storePassword = releaseKeystore.getProperty("storePassword")
+                keyAlias = releaseKeystore.getProperty("keyAlias")
+                keyPassword = releaseKeystore.getProperty("keyPassword")
+            }
+        }
+    }
+
     buildTypes {
         release {
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
-            // sideload builds: sign with the debug key unless you configure your own
-            signingConfig = signingConfigs.getByName("debug")
+            signingConfig = signingConfigs.findByName("release") ?: signingConfigs.getByName("debug")
+            // -PvtReleaseTest installs the minified build next to an existing one, for checking it on a device
+            if (findProperty("vtReleaseTest") != null) applicationIdSuffix = ".releasetest"
         }
     }
 

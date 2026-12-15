@@ -39,8 +39,6 @@ written by people. Judge it by whether it works, and read the code before trusti
   [docs/ON_DEVICE_TESTING.md](docs/ON_DEVICE_TESTING.md) are still unchecked.
 - **Visual differences from the official app**: 19 known ones, listed in
   [docs/VISUAL_ACCEPTANCE.md](docs/VISUAL_ACCEPTANCE.md).
-- **No signed release yet.** The release build is signed with the debug key, so there is no
-  download for others; build it yourself and sideload it (below).
 - **No voice search or casting from a phone (DIAL)**; see [Not in v1](#not-in-v1).
 
 ## Build
@@ -64,7 +62,29 @@ cd ..
 key; set up your own signing config before distributing it. Also change `applicationId` in
 `app/build.gradle.kts` to your own id.
 
-## Sideload
+## Install
+
+Download the APK from [Releases](https://github.com/ellisjm69/VacuumTube-AndroidTV/releases/latest)
+and sideload it. Two common ways:
+
+- **From a computer with adb.** On the TV, turn on Developer options (Settings → System →
+  About → press OK on *Android TV OS build* 7 times), then Settings → System → Developer
+  options → *Wireless debugging* (or *USB/Network debugging* on older devices). Then:
+
+  ```sh
+  adb pair <tv-ip>:<pairing-port>     # wireless debugging only; enter the code shown on the TV
+  adb connect <tv-ip>:<port>
+  adb install VacuumTube-AndroidTV-<version>.apk
+  ```
+
+- **On the TV.** Install a file manager or the *Downloader* app, allow it to install
+  unknown apps, and open the APK's URL from there.
+
+Releases are signed with the project's release key, so later releases install over earlier
+ones. A build you made yourself (debug key) can't be updated by a release, or the other way
+round: uninstall first (this signs you out and resets VacuumTube's settings).
+
+## Sideload your own build
 
 Turn on developer options and network (or USB) debugging on the TV, then:
 
@@ -73,6 +93,10 @@ adb connect <tv-ip>:5555
 adb install -r app/build/outputs/apk/debug/app-debug.apk
 adb shell am start -n io.github.ellisjm69.vacuumtube/.MainActivity
 ```
+
+Release builds are signed with the debug key unless you point the build at your own key:
+`VT_KEYSTORE=/path/to/keystore.properties ./gradlew assembleRelease`, where the file sets
+`storeFile`, `storePassword`, `keyAlias` and `keyPassword`. Keep it outside the repo.
 
 VacuumTube then appears in the TV's app list (Leanback launcher), using the banner in
 `app/src/main/res/drawable-xhdpi/banner.png`.
