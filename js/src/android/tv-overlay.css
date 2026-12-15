@@ -1,0 +1,14 @@
+/*
+the VacuumTube settings overlay is sized in fixed CSS px for a monitor at arm's length
+(13-16px text in an 1100x760 panel). In leanback's 1920x1080 layout on a TV that's too
+small to read from the couch, so the panel is zoomed. The height is trimmed so that,
+zoomed, it still fits 1080 with a margin: 740 * 1.4 = 1036.
+
+zoom (not transform) because settings/scroll.js mixes getBoundingClientRect with
+offsetHeight/clientHeight; with CSS zoom those stay consistent (checked on a device:
+scrolling still keeps the focused row in view).
+*/
+.vt-settings-container {
+    zoom: 1.4 !important;
+    height: 740px !important;
+}

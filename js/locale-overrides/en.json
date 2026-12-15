@@ -1,0 +1,16 @@
+{
+    "settings": {
+        "about": {
+            "platforms": {
+                "android": "Android TV"
+            },
+            "installations": {
+                "sideload": "Android TV port (sideloaded)"
+            },
+            "architectures": {
+                "arm": "arm",
+                "x86": "x86"
+            }
+        }
+    }
+}

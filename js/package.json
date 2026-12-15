@@ -1,0 +1,20 @@
+{
+    "name": "vacuumtube-androidtv-preload",
+    "private": true,
+    "version": "0.1.0",
+    "description": "Bundles VacuumTube's preload modules for the Android TV WebView",
+    "license": "MIT",
+    "scripts": {
+        "build": "node build.mjs",
+        "build:dev": "node build.mjs --dev",
+        "test": "node build.mjs && node --test --test-force-exit test/*.test.mjs",
+        "sync-upstream": "bash scripts/sync-upstream.sh"
+    },
+    "devDependencies": {
+        "esbuild": "0.28.2",
+        "jsdom": "31.3.0"
+    },
+    "engines": {
+        "node": ">=20"
+    }
+}

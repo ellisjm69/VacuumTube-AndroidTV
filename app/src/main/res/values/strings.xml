@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">VacuumTube</string>
+    <string name="load_error">Couldn\'t reach YouTube.\n\nPress OK to try again, or Back to exit.</string>
+    <string name="open_link">Open this link on another device:\n%1$s</string>
+</resources>
