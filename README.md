@@ -27,6 +27,22 @@ an AI (Claude, by Anthropic, working in Claude Code). The human side was the ide
 requirements, and testing on a real TV. Only the vendored upstream code in `upstream/` was
 written by people. Judge it by whether it works, and read the code before trusting it.
 
+## Known issues
+
+- **Inline previews stutter** on the Chromecast with Google TV: a video tile that starts
+  playing while highlighted drops frames. Full-screen playback is smooth. Turning off
+  *Previews* in YouTube's own settings avoids it.
+- **4K output is untested.** The change that lets playback go above 1080p on a 4K TV
+  (the h5vcc resolution patch) has only been run with 1080p output.
+- **Only one device tested** (Chromecast with Google TV). Others (Shield, Google TV Streamer,
+  TVs with Google TV built in, emulators) haven't been tried, and parts of
+  [docs/ON_DEVICE_TESTING.md](docs/ON_DEVICE_TESTING.md) are still unchecked.
+- **Visual differences from the official app**: 19 known ones, listed in
+  [docs/VISUAL_ACCEPTANCE.md](docs/VISUAL_ACCEPTANCE.md).
+- **No signed release yet.** The release build is signed with the debug key, so there is no
+  download for others; build it yourself and sideload it (below).
+- **No voice search or casting from a phone (DIAL)**; see [Not in v1](#not-in-v1).
+
 ## Build
 
 You need Node.js 20+, JDK 17+ (built with 21), and the Android SDK with platform 37
