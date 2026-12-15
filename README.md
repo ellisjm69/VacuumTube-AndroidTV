@@ -27,6 +27,8 @@ an AI (Claude, by Anthropic, working in Claude Code). The human side was the ide
 requirements, and testing on a real TV. Only the vendored upstream code in `upstream/` was
 written by people. Judge it by whether it works, and read the code before trusting it.
 
+my claude sub ran out as i was fixing some bugs sorry guys
+
 ## Known issues
 
 - **Inline previews stutter** on the Chromecast with Google TV: a video tile that starts
